@@ -20,6 +20,7 @@
 | GitHub repository | **https://github.com/aashirsohail104/aashir-portfolio-website** |
 | Repository visibility | Public |
 | Default branch | `main` |
+| Release commit | `d91c0eb` — `feat: launch Aashir Siddiqui portfolio website` |
 | Build verification | `npm run typecheck` exit 0; `npm run build` exit 0 |
 | Dependency audit | `npm audit --omit=dev --audit-level=high` → 0 vulnerabilities |
 | Live browser verification | Passed on desktop 1440×900, mobile 390×844, and reduced-motion 1280×800 |
@@ -150,14 +151,14 @@ Verified against **https://aashir-siddiqui-portfolio.vercel.app/** in headless G
 
 1. **Repository:** Created a new public repository `aashirsohail104/aashir-portfolio-website` via authenticated GitHub CLI (`gh repo create`, account `aashirsohail104`, scopes include `repo`) after confirming no repository with that name existed. The GitHub MCP server required authentication and was not used.
 2. **Git initialization:** `git init -b main` in the project directory (no prior history existed).
-3. **Tracked files:** application source (`src/`), static assets (`public/`), `package.json`, `package-lock.json`, `next.config.ts`, `tsconfig.json`, `postcss.config.mjs`, `.gitignore`, `.env.example`, `README.md`, and `DEPLOYMENT_REPORT.md`. Total: 54 site source/asset/config files plus docs.
+3. **Tracked files:** application source (`src/`), static assets (`public/`), `package.json`, `package-lock.json`, `next.config.ts`, `tsconfig.json`, `postcss.config.mjs`, `.gitignore`, `.env.example`, `README.md`, and `DEPLOYMENT_REPORT.md` — 57 files in total (29 source files, 19 assets, 7 config/env files, 2 documentation files).
 4. **Excluded via `.gitignore`:**
    - dependencies and build output: `/node_modules`, `/.next/`, `/out/`, `/build`, `next-env.d.ts`, `*.tsbuildinfo`
    - all env files: `.env*` (with `!.env.example`)
    - Vercel local state: `.vercel`
    - local-only workflow and evidence artifacts: `/docs/` (reference captures and comparison evidence, ~372 MB), `/tools/` (local CDP/QA scripts), `/.agents/`, `/.opencode/`, `/opencode.json`, `/skills-lock.json`, `/AGENTS.md`, `/STATUS.txt`, root PNG files, and internal planning Markdown files (only `README.md` and `DEPLOYMENT_REPORT.md` are tracked among root-level Markdown files)
 5. **Secret scan:** regex sweep for credential patterns (API keys, `secret`/`password` assignments, private-key blocks, `sk-…`, `ghp_…`, `github_pat_…`, `AKIA…`, Slack tokens, Google API keys, JWTs) across `src/` and all tracked root files returned **no matches**. No `.env*` files other than `.env.example` exist in the working directory.
-6. **Commit & push:** staged the approved files only, created the initial commit on `main`, added `origin` pointing to `https://github.com/aashirsohail104/aashir-portfolio-website.git`, and pushed `main` without force. Remote contents were verified after push.
+6. **Commit & push:** staged the approved files only, created the initial commit on `main` (`d91c0eb2898868e4bbe752059ce76d17e3a8c559`), added `origin` pointing to `https://github.com/aashirsohail104/aashir-portfolio-website.git`, and pushed `main` without force. Remote verification through the GitHub API confirmed: repository is public, default branch is `main`, the commit is present, all 57 tracked files (70 tree entries including directories) are on the remote, `README.md` and `DEPLOYMENT_REPORT.md` are served from `raw.githubusercontent.com`, and no `.env*` files other than `.env.example` are tracked.
 
 ---
 
@@ -182,5 +183,5 @@ These items were observed during verification and are **not deployment blockers*
 1. **Missing favicon:** no favicon/icon asset exists in `public/` or app metadata, so `/favicon.ico` returns `404`. No markup references it and it did not produce a console error. Adding a brand favicon is an optional future improvement.
 2. **Portfolio project demo link:** the "Portfolio" project in `src/content/projects.ts` lists `live: "https://aashirsohail104.vercel.app"`, which returned `404` during the audit. Repository links all return `200`. Site content was left unchanged as instructed.
 3. **LinkedIn link:** returns HTTP `999` to automated probes because LinkedIn blocks non-browser traffic; it is the correct public profile URL and is expected to open normally in a browser.
-4. **Vercel–GitHub auto-deploy:** the repository was created after the production deployment to respect the required phase order. To enable automatic production deployments on future pushes, connect the new repository in the Vercel project's Git settings (or via the Vercel API/MCP GitHub integration) on branch `main`; the build settings listed in §4 already match this repository.
+4. **Vercel–GitHub auto-deploy:** the repository was created after the production deployment to respect the required phase order. Linking the existing Vercel project to the new repository could not be completed through the available Vercel MCP tools: `create_git_project` returned `409 conflict` because the project name already exists, and no tool to attach a GitHub repository to an existing unlinked project is available (the local Vercel CLI token is also expired). To enable automatic production deployments on future pushes, connect `aashirsohail104/aashir-portfolio-website` (branch `main`) in the project's Vercel dashboard under **Settings → Git** (or re-authenticate the Vercel CLI and link it). The build settings in §4 already match this repository.
 5. **Local development server:** if `next dev` is still running, stop it before using `next build`; it does not affect the deployed site.
