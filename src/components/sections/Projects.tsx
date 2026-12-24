@@ -12,10 +12,8 @@ export function Projects() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(max-width: 900px)").matches) return;
     const probe = document.createElement("canvas");
     const gl = probe.getContext("webgl2") ?? probe.getContext("webgl");
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
     if (gl) setMode("rail");
   }, []);
 

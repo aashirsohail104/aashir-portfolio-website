@@ -46,7 +46,7 @@ export function ProjectRail({ projects }: Props) {
       }
 
       const isMobile = window.matchMedia("(max-width: 900px)").matches;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.3 : 1.8));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.5));
       renderer.setSize(stage.clientWidth, stage.clientHeight, false);
       renderer.setClearColor(0x000000, 0);
 
@@ -108,10 +108,14 @@ export function ProjectRail({ projects }: Props) {
         return { geo, mat, points };
       };
 
-      const dustField = makeField(2400, 0.045, 0.5, [52, 30, 66], 0xff5566);
-      const emberField = makeField(640, 0.22, 0.85, [40, 22, 58], 0xff2a3b);
-      const bokehField = makeField(30, 1.7, 0.13, [40, 18, 50], 0xff2038);
-      const bigField = makeField(12, 4.6, 0.1, [36, 16, 46], 0xff1238);
+      const dustCount = isMobile ? 800 : 2400;
+      const emberCount = isMobile ? 200 : 640;
+      const bokehCount = isMobile ? 12 : 30;
+      const bigCount = isMobile ? 6 : 12;
+      const dustField = makeField(dustCount, 0.045, 0.5, [52, 30, 66], 0xff5566);
+      const emberField = makeField(emberCount, 0.22, 0.85, [40, 22, 58], 0xff2a3b);
+      const bokehField = makeField(bokehCount, 1.7, 0.13, [40, 18, 50], 0xff2038);
+      const bigField = makeField(bigCount, 4.6, 0.1, [36, 16, 46], 0xff1238);
 
       const bloomSprite = new THREE.Sprite(
         new THREE.SpriteMaterial({

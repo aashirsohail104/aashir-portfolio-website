@@ -8,9 +8,8 @@ import { Services } from "@/components/sections/Services";
 import { Skills } from "@/components/sections/Skills";
 import { Contact } from "@/components/sections/Contact";
 import { IntroSequence } from "@/components/intro/IntroSequence";
-import { ParticleField } from "@/components/scene/ParticleField";
-import { SparkCursor } from "@/components/scene/SparkCursor";
 import { ClickRipple } from "@/components/scene/ClickRipple";
+import { LazyScenes } from "@/components/ui/LazyScenes";
 
 export default function Home() {
   return (
@@ -24,8 +23,7 @@ export default function Home() {
         <i className="o1" />
         <i className="o3" />
       </div>
-      <ParticleField />
-      <SparkCursor />
+      <LazyScenes />
       <ClickRipple />
       <SiteHeader />
       <div className="page">

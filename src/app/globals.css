@@ -439,7 +439,12 @@ button, input, textarea { font: inherit; }
   top: -4.4%;
   width: 142%;
   height: 142%;
-  background-image: url("/images/hero-cinematic.png");
+  background-image:
+    image-set(
+      url("/images/hero-cinematic.avif") type("image/avif"),
+      url("/images/hero-cinematic.webp") type("image/webp"),
+      url("/images/hero-cinematic.png")
+    );
   background-size: cover;
   background-position: 70% 0%;
   background-repeat: no-repeat;
@@ -1318,6 +1323,13 @@ button, input, textarea { font: inherit; }
   position: relative;
   height: 420vh;
   z-index: 1;
+}
+
+/* Mobile: shorter pinned section so touch scrolling completes the animation */
+@media (max-width: 900px) {
+  .project-rail {
+    height: 300vh;
+  }
 }
 .rail-stage {
   position: sticky;

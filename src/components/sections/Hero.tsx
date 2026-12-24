@@ -137,17 +137,26 @@ export function Hero() {
   useLayoutEffect(() => {
     const media = mediaRef.current;
     if (!media) return;
+    let timer: number | null = null;
     const measure = () => {
       const w = media.clientWidth;
       const h = media.clientHeight;
       if (!w || !h) return;
       setSize((prev) => (Math.abs(prev.w - w) < 1 && Math.abs(prev.h - h) < 1 ? prev : { w, h }));
-      setReady(true);
+      if (!ready) setReady(true);
+      if (timer) window.clearTimeout(timer);
     };
     measure();
+    // Fallback: if ResizeObserver never fires (e.g. mobile), still start animation
+    timer = window.setTimeout(() => {
+      if (!ready) setReady(true);
+    }, 500);
     const ro = new ResizeObserver(measure);
     ro.observe(media);
-    return () => ro.disconnect();
+    return () => {
+      if (timer) window.clearTimeout(timer);
+      ro.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -158,7 +167,6 @@ export function Hero() {
     const copy = copyRef.current;
     if (!section || !stage || !wrapper || !copy) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(max-width: 767px)").matches) return;
 
     const els = fragRefs.current.filter(Boolean) as HTMLDivElement[];
     if (!els.length) return;
@@ -350,6 +358,8 @@ export function Hero() {
       <div className="hero-stage" ref={stageRef}>
         <div className="hero-media" ref={mediaRef}>
           <picture className="hero-fallback">
+            <source srcSet="/images/hero-cinematic.avif" type="image/avif" />
+            <source srcSet="/images/hero-cinematic.webp" type="image/webp" />
             <img
               src="/images/hero-cinematic.png"
               alt="Aashir Siddiqui, agentic AI engineer, against a deep red stage"
