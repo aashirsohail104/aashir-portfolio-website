@@ -2748,9 +2748,9 @@ button, input, textarea { font: inherit; }
   .stat-rule { width: 24px; height: 3px; margin: 16px 0 14px; }
   .stat-label { font-size: 13px; }
 
-  .project-grid { grid-template-columns: 1fr; gap: 24px; }
-  .project-card { min-height: 340px; }
-  .project-art-title { font-size: 24px; line-height: 1.2; }
+  .project-grid { grid-template-columns: 1fr; gap: 20px; }
+  .project-card { min-height: 300px; }
+  .project-art-title { font-size: 22px; line-height: 1.2; }
 
   .about-panel { padding: 24px 22px; border-radius: 24px; }
   .about-lead { font-size: 17px; }
@@ -2835,6 +2835,16 @@ button, input, textarea { font: inherit; }
     padding: 20px 22px 28px;
   }
   .project-modal-inquire { width: 100%; height: 48px; }
+}
+
+/* Small mobile: 320-479px — compact single column with tighter spacing */
+@media (max-width: 479px) {
+  .project-grid { grid-template-columns: 1fr; gap: 16px; }
+  .project-card { min-height: 280px; }
+  .project-art-title { font-size: 20px; line-height: 1.2; }
+  .project-info { padding: 16px 18px 20px; }
+  .chip-row { gap: 6px; margin: 10px 0 0; }
+  .chip { font-size: 9px; padding: 2px 8px; }
 }
 
 /* --------------------------------------------------------------- intro */
