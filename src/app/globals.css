@@ -503,9 +503,27 @@ button, input, textarea { font: inherit; }
   flex-direction: column;
   justify-content: center;
   width: min(700px, 58%);
-  padding: 0 0 0 84px;
+  padding: 0 0 0 clamp(40px, 8vw, 84px);
   pointer-events: none;
   will-change: transform, opacity;
+}
+
+/* Mobile: tighter hero copy padding to prevent overflow on narrow screens */
+@media (max-width: 480px) {
+  .hero-copy {
+    width: min(700px, 88%);
+  }
+  .hero-actions {
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .btn,
+  .btn-glass,
+  .btn-ghost {
+    height: 50px;
+    padding: 0 24px;
+    font-size: 13px;
+  }
 }
 .hero-copy a,
 .hero-copy button { pointer-events: auto; }
