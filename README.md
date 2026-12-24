@@ -104,16 +104,16 @@ The headline reads **"THE DEVELOPER WHO TURNS IDEAS INTO SOFTWARE"**, with **DEV
 
 These are the six projects listed in `src/content/projects.ts`:
 
-| # | Project | Category | Summary | Stack | Repository |
-|---|---|---|---|---|---|
-| 01 | **Lead Desk** | AI Agent | AI-powered lead triage agent that reads freelance client messages with Gemini, private runtime context, tools, guardrails, and typed decisions. | Python, Gemini, Agents | [aashirsohail104/lead-desk](https://github.com/aashirsohail104/lead-desk) |
-| 02 | **Parallel Review Pipeline** | Agentic System | Agentic code-review pipeline with concurrent reviewers, a merge tool, remediation handoff, guardrails, and observability. | Python, Multi-agent, Tooling | [parallel-multi-agent-code-review-pipeline](https://github.com/aashirsohail104/parallel-multi-agent-code-review-pipeline) |
-| 03 | **AI Study Assistant** | Learning Project | Beginner-friendly study assistant built with the OpenAI Agents SDK and Google Gemini, with custom tool calling and tracing. | Python, OpenAI SDK, Gemini | [gemini-openai-agent-study](https://github.com/aashirsohail104/gemini-openai-agent-study) |
-| 04 | **Portfolio** | Personal Product | Personal portfolio built with React 19, Three.js, and Tailwind CSS — the shell this site rebuilds on. | React 19, Three.js, Tailwind | [aashirsohail104/portfolio](https://github.com/aashirsohail104/portfolio) |
-| 05 | **Calorie Calculator** | Web App | Calorie and BMI calculator built with React, TypeScript, and Tailwind CSS. | React, TypeScript, Tailwind | [aashirsohail104/calorie-calculator](https://github.com/aashirsohail104/calorie-calculator) |
-| 06 | **GitHub Profile** | Open Source | Configuration files for the GitHub profile page. | Config, GitHub | [aashirsohail104/aashirsohail104](https://github.com/aashirsohail104/aashirsohail104) |
+| # | Project | Repository | Category | Verified summary | Stack | Live |
+|---|---|---|---|---|---|---|
+| 01 | **Sukoon Fiber Care** | [sukoon-fiber-customer-care-system](https://github.com/aashirsohail104/sukoon-fiber-customer-care-system) | Full-Stack AI | Customer care desk built with LangGraph, Gemini, FastAPI, and React, with ticket tools, PII masking, human-approved credits, and PostgreSQL checkpointing. | Python, LangGraph, FastAPI | [sukoon-fiber-customer-care-system.vercel.app](https://sukoon-fiber-customer-care-system.vercel.app) |
+| 02 | **Parallel Review Pipeline** | [parallel-multi-agent-code-review-pipeline](https://github.com/aashirsohail104/parallel-multi-agent-code-review-pipeline) | Agentic System | Agentic code-review pipeline with concurrent reviewers, a merge tool, remediation handoff, guardrails, and observability. | Python, Multi-agent, Tooling | — |
+| 03 | **Student Ops Desk** | [project-agentic-ai-3](https://github.com/aashirsohail104/project-agentic-ai-3) | Multi-Agent System | Student support desk built with the OpenAI Agents SDK and Gemini, with triage-to-specialist handoffs, tool gating, input guardrails, and a custom model router. | Python, Agents SDK, Gemini | — |
+| 04 | **Lead Desk** | [lead-desk](https://github.com/aashirsohail104/lead-desk) | AI Agent | AI-powered lead triage agent that reads freelance client messages with Gemini, private runtime context, tools, guardrails, and typed decisions. | Python, Gemini, Agents | — |
+| 05 | **The Local Bean** | [the-local-bean](https://github.com/aashirsohail104/the-local-bean) | Full-Stack Web | Editorial coffee-roastery site built with Next.js 16, React 19, and Tailwind CSS, with a React Three Fiber hero and Server Action contact and newsletter forms backed by Resend. | Next.js, React, Three.js | [the-local-bean.vercel.app](https://the-local-bean.vercel.app) |
+| 06 | **Anas Electronics** | [anas-electronics](https://github.com/aashirsohail104/anas-electronics) | E-Commerce Platform | Electronics storefront built with React, TypeScript, Vite, and Supabase, covering catalog search, cart, wishlist, compare, checkout, and serverless order APIs with email confirmation. | React, TypeScript, Supabase | [anas-electronics.vercel.app](https://anas-electronics.vercel.app) |
 
-In the rail presentation, selecting a project opens an in-page detail modal with the project's summary, stack, category, motif artwork, and a link to its repository. The modal supports `Esc` to close and arrow controls to move between projects.
+In the rail presentation, selecting a project opens an in-page detail modal with the project's summary, stack, category, motif artwork, and a link to its live site or repository. The modal supports `Esc` to close and arrow controls to move between projects. Cards open the verified live site when one exists, otherwise the repository.
 
 ---
 
