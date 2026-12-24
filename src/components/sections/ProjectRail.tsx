@@ -236,6 +236,10 @@ export function ProjectRail({ projects }: Props) {
       await document.fonts.ready.catch(() => {});
       if (killed) return;
 
+      const isMobile = window.matchMedia(
+        "(max-width: 900px), (pointer: coarse)",
+      ).matches;
+
       const cards = Array.from(
         field.querySelectorAll<HTMLElement>("[data-rail-card]"),
       );
@@ -249,8 +253,11 @@ export function ProjectRail({ projects }: Props) {
       // The rail is a centripetal Catmull-Rom curve; the last stretch of the
       // scroll flies each card from the end of the curve into its grid cell.
       const FOV = 42;
-      const CAM_Z = 9;
-      const CARD_W = 3.4;
+      // On mobile, bring the camera closer (CAM_Z 7 vs 9) and widen cards
+      // (CARD_W 4.0 vs 3.4) so rendered card width grows from ~192px to ~290px
+      // on a 390px-tall screen. Desktop keeps the original values.
+      const CAM_Z = isMobile ? 7 : 9;
+      const CARD_W = isMobile ? 4.0 : 3.4;
       const RAIL_SPAN = 1.7;
       const FLY_SPAN = 0.35;
       const HOLD = 0.12;
@@ -271,25 +278,24 @@ export function ProjectRail({ projects }: Props) {
         [9, 1.6, -26],
         [2, 2.2, -34],
       ];
+      // Mobile curve: tighter vertical spread, shorter Z range so cards stay
+      // closer to camera and appear larger on narrow screens.
       const RAIL_MOBILE: ReadonlyArray<readonly [number, number, number]> = [
-        [0, 3, -50],
-        [-4, 1.5, -26],
-        [-3.5, 0, -8],
-        [0, -0.6, 2.5],
-        [3.5, 0, -8],
-        [4, 1.5, -24],
-        [1, 2.4, -32],
+        [0, 2.5, -38],
+        [-3, 1, -22],
+        [-3, 0, -6],
+        [0, -0.5, 2],
+        [3, 0, -6],
+        [3, 1, -22],
+        [1, 2, -28],
       ];
 
       const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
       const easeInOutCubic = (v: number) =>
         v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
 
-      const compact = window.matchMedia(
-        "(max-width: 900px), (pointer: coarse)",
-      ).matches;
       const curve = new THREE.CatmullRomCurve3(
-        (compact ? RAIL_MOBILE : RAIL).map(
+        (isMobile ? RAIL_MOBILE : RAIL).map(
           ([x, y, z]) => new THREE.Vector3(x, y, z),
         ),
         false,
