@@ -2660,7 +2660,7 @@ button, input, textarea { font: inherit; }
   .hero-role { font-size: 18px; }
   .hero-meta { display: none; }
 
-  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .about-grid { grid-template-columns: 1fr; gap: 44px; }
   .hang { max-width: 400px; margin-inline: auto; }
   .about-panel { padding: 32px; }
@@ -2748,8 +2748,9 @@ button, input, textarea { font: inherit; }
   .stat-rule { width: 24px; height: 3px; margin: 16px 0 14px; }
   .stat-label { font-size: 13px; }
 
-  .project-grid { grid-template-columns: 1fr; gap: 18px; }
-  .project-art-title { font-size: 23px; }
+  .project-grid { grid-template-columns: 1fr; gap: 24px; }
+  .project-card { min-height: 340px; }
+  .project-art-title { font-size: 24px; line-height: 1.2; }
 
   .about-panel { padding: 24px 22px; border-radius: 24px; }
   .about-lead { font-size: 17px; }
