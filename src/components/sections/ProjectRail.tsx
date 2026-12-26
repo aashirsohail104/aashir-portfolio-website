@@ -236,9 +236,11 @@ export function ProjectRail({ projects }: Props) {
       await document.fonts.ready.catch(() => {});
       if (killed) return;
 
-      const isMobile = window.matchMedia(
-        "(max-width: 900px), (pointer: coarse)",
-      ).matches;
+      // Must match the compact-mode media query in globals.css.
+      const compactQuery = window.matchMedia(
+        "(max-width: 1024px), (min-width: 1025px) and (max-width: 1199px) and (max-height: 680px)",
+      );
+      let compact = compactQuery.matches;
 
       const cards = Array.from(
         field.querySelectorAll<HTMLElement>("[data-rail-card]"),
@@ -249,23 +251,20 @@ export function ProjectRail({ projects }: Props) {
         return;
       }
 
-      // Reference scene constants (FOV 42, camera z 9, 3.4-unit-wide cards).
-      // The rail is a centripetal Catmull-Rom curve; the last stretch of the
-      // scroll flies each card from the end of the curve into its grid cell.
+      // Reference desktop scene: FOV 42, camera z 9, 3.4-unit-wide cards.
+      // Rail/card framing is rebuilt in measure() so compact mode stays
+      // responsive to both width and height (including rotation).
       const FOV = 42;
-      // On mobile, bring the camera closer (CAM_Z 7 vs 9) and widen cards
-      // (CARD_W 4.0 vs 3.4) so rendered card width grows from ~192px to ~290px
-      // on a 390px-tall screen. Desktop keeps the original values.
-      const CAM_Z = isMobile ? 7 : 9;
-      const CARD_W = isMobile ? 4.0 : 3.4;
+      const CAM_Z = 9;
+      const DESKTOP_CARD_W = 3.4;
+      let CARD_W = DESKTOP_CARD_W;
       const RAIL_SPAN = 1.7;
       const FLY_SPAN = 0.35;
       const HOLD = 0.12;
       // The reference spaces 9 cards by 0.13, so its rail covers 1.04 of
       // progress. Keeping that coverage preserves the reference's spatial
-      // extent (cards spread from the far end to the camera) and its
-      // entry/landing timeline exactly; with 6 projects the cards are simply
-      // further apart than in the 9-card original.
+      // extent and entry/landing timeline; with 6 projects the cards are
+      // simply further apart than in the 9-card original.
       const RAIL_COVERAGE = 1.04;
       const RAIL: ReadonlyArray<readonly [number, number, number]> = [
         [0, 3, -60],
@@ -278,38 +277,60 @@ export function ProjectRail({ projects }: Props) {
         [9, 1.6, -26],
         [2, 2.2, -34],
       ];
-      // Mobile curve: tighter vertical spread, shorter Z range so cards stay
-      // closer to camera and appear larger on narrow screens.
-      const RAIL_MOBILE: ReadonlyArray<readonly [number, number, number]> = [
-        [0, 2.5, -38],
-        [-3, 1, -22],
-        [-3, 0, -6],
-        [0, -0.5, 2],
-        [3, 0, -6],
-        [3, 1, -22],
-        [1, 2, -28],
+      // Compact curve in normalized viewport half-extents: keeps every card
+      // large and on-screen instead of sending phone cards far off-axis.
+      const COMPACT_RAIL: ReadonlyArray<readonly [number, number, number]> = [
+        [-0.15, 0.25, -8],
+        [-0.7, 0.1, -5.2],
+        [-0.42, -0.02, -1.8],
+        [0, -0.06, 0.8],
+        [0.36, -0.05, 0.35],
+        [0.85, 0.04, -2.4],
+        [0.38, 0.16, -6],
       ];
 
       const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
       const easeInOutCubic = (v: number) =>
         v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
 
-      const curve = new THREE.CatmullRomCurve3(
-        (isMobile ? RAIL_MOBILE : RAIL).map(
-          ([x, y, z]) => new THREE.Vector3(x, y, z),
-        ),
-        false,
-        "centripetal",
-      );
       const SAMPLES = 400;
-      const pts: import("three").Vector3[] = [];
-      const tans: import("three").Vector3[] = [];
-      for (let i = 0; i <= SAMPLES; i++) {
-        pts.push(curve.getPointAt(i / SAMPLES));
-        tans.push(curve.getTangentAt(i / SAMPLES).normalize());
-      }
-      const endPoint = pts[SAMPLES].clone();
-      const endTangent = tans[SAMPLES].clone();
+      let pts: import("three").Vector3[] = [];
+      let tans: import("three").Vector3[] = [];
+      let endPoint = new THREE.Vector3();
+      let endTangent = new THREE.Vector3();
+
+      const rebuildRail = () => {
+        const halfH = CAM_Z * Math.tan(((FOV * Math.PI) / 180) / 2);
+        const halfW = halfH * (stageW / Math.max(1, stageH));
+        let points: import("three").Vector3[];
+        if (!compact) {
+          CARD_W = DESKTOP_CARD_W;
+          points = RAIL.map(([x, y, z]) => new THREE.Vector3(x, y, z));
+        } else {
+          const landscape = stageW > stageH;
+          // World card width at z=0 derived from viewport pixels: ~86% of a
+          // phone width, 72% of a tablet portrait width, or height-capped in
+          // landscape so the card never becomes taller than the stage.
+          const targetPx = landscape
+            ? Math.min(stageW * 0.56, stageH * 1.5 * 0.42)
+            : stageW * (stageW >= 768 ? 0.72 : 0.86);
+          CARD_W = targetPx / pxPerUnit;
+          const yShift = landscape ? -0.12 * halfH : 0;
+          points = COMPACT_RAIL.map(
+            ([x, y, z]) =>
+              new THREE.Vector3(x * halfW, y * halfH + yShift, z),
+          );
+        }
+        const curve = new THREE.CatmullRomCurve3(points, false, "centripetal");
+        pts = [];
+        tans = [];
+        for (let i = 0; i <= SAMPLES; i++) {
+          pts.push(curve.getPointAt(i / SAMPLES));
+          tans.push(curve.getTangentAt(i / SAMPLES).normalize());
+        }
+        endPoint = pts[SAMPLES].clone();
+        endTangent = tans[SAMPLES].clone();
+      };
 
       const samplePoint = new THREE.Vector3();
       const sampleTangent = new THREE.Vector3();
@@ -365,6 +386,8 @@ export function ProjectRail({ projects }: Props) {
         stageH = stage.clientHeight;
         pxPerUnit =
           stageH / (2 * CAM_Z * Math.tan(((FOV * Math.PI) / 180) / 2));
+        compact = compactQuery.matches;
+        rebuildRail();
         fieldLeft = fr.left - sr.left;
         fieldTop = fr.top - sr.top;
         // A CSS perspective of `CAM_Z * pxPerUnit` with its origin on the
@@ -465,6 +488,14 @@ export function ProjectRail({ projects }: Props) {
         }
       };
 
+      // Re-measure when the viewport crosses into or out of compact mode
+      // (rotation, resize). onRefresh inside the tween runs measure + apply.
+      const onCompactChange = () => {
+        compact = compactQuery.matches;
+        ScrollTrigger.refresh();
+      };
+      compactQuery.addEventListener("change", onCompactChange);
+
       const ctx = gsap.context(() => {
         gsap.fromTo(
           head,
@@ -503,6 +534,7 @@ export function ProjectRail({ projects }: Props) {
       }, section);
 
       kill = () => {
+        compactQuery.removeEventListener("change", onCompactChange);
         ctx.revert();
         for (const m of metrics) {
           m.el.style.transform = "";
